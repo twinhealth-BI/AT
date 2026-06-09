@@ -1,0 +1,370 @@
+<style>
+:root{
+  --bg:#eef2f4;
+  --ink:#0f2d35;
+  --ink2:#16323a;
+  --muted:#6a7b82;
+  --line:#e6ecee;
+  --card:#ffffff;
+  --teal-d:#0c6b62;
+  --teal:#14a085;
+  --teal-l:#3fc2a3;
+  --green:#16a34a;
+  --purple:#7c6cf0;
+  --orange:#e8a13c;
+  --red:#e05c4f;
+  --shadow:0 1px 3px rgba(16,45,53,.06),0 8px 24px rgba(16,45,53,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+
+.header{background:linear-gradient(120deg,#2d2a45 0%,#332f57 60%,#3a3768 100%);color:#fff;padding:24px;margin-bottom:24px}
+.header-content{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:60px;height:60px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.logo img{width:46px;height:auto;object-fit:contain}
+.brand h1{font-size:24px;margin:0;font-weight:800;letter-spacing:-.3px}
+.hmeta{text-align:right}
+.badge{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 13px;font-size:12px;letter-spacing:.5px;color:#d7ece9}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.kpi{background:var(--card);border-radius:14px;padding:17px 15px;box-shadow:var(--shadow);border-left:4px solid var(--teal)}
+.kpi.k-purple{border-left-color:var(--purple)}
+.kpi.k-orange{border-left-color:var(--orange)}
+.kpi.k-green{border-left-color:var(--green)}
+.kpi .lbl{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);font-weight:700;line-height:1.3}
+.kpi .val{font-size:32px;font-weight:800;margin:5px 0;letter-spacing:-1px}
+.kpi .delta{font-size:12px;font-weight:700;color:var(--green)}
+
+.signals{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:28px;border-left:4px solid var(--purple)}
+.signals .sig-lbl{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:12px}
+.sig-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sig-grp{display:flex;flex-direction:column;gap:6px}
+.sig-cat{font-size:13px;font-weight:800;color:var(--ink)}
+.sig-items{font-size:12.5px;color:var(--muted);line-height:1.5}
+@media(max-width:760px){.sig-groups{grid-template-columns:1fr}}
+
+.section-title{display:flex;align-items:center;gap:10px;margin:32px 0 14px}
+.section-title .bar{width:5px;height:22px;border-radius:3px;background:#5a4ed6}
+.section-title h2{font-size:19px;margin:0;font-weight:800;letter-spacing:-.3px}
+
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+
+.card{background:var(--card);border-radius:15px;padding:20px;box-shadow:var(--shadow);position:relative}
+.card h3{margin:0 0 3px;font-size:16px;font-weight:800}
+.card .sub{margin:0 0 14px;font-size:12.5px;color:var(--muted)}
+.chart-box{position:relative;height:240px}
+.chart-box.med{height:200px}
+
+.btn-daily{position:absolute;top:20px;right:20px;background:var(--teal);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:var(--shadow);transition:all .2s}
+.btn-daily:hover{background:var(--teal-d);transform:translateY(-1px)}
+
+.daily-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.daily-modal.show{display:flex}
+.modal-content{background:var(--card);border-radius:15px;padding:28px;width:900px;max-width:95%;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-header h3{font-size:20px;font-weight:800}
+.modal-close{background:none;border:none;font-size:28px;cursor:pointer;color:var(--muted);line-height:1}
+.daily-chart-box{height:420px;margin-top:16px}
+
+.mcard{background:var(--card);border-radius:13px;padding:16px;box-shadow:var(--shadow)}
+.mcard .ico{font-size:28px;display:block;margin-bottom:8px}
+.mcard .name{font-size:11.5px;letter-spacing:.4px;text-transform:uppercase;font-weight:800;color:var(--ink);margin-bottom:2px}
+.mcard .unit{font-size:11px;color:var(--muted);margin-bottom:10px}
+.mcard .row{display:flex;gap:20px;align-items:flex-end;margin-bottom:10px}
+.mcard .stat .t{font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.mcard .stat.start .n{font-size:24px;font-weight:800;color:var(--ink)}
+.mcard .stat.latest .n{font-size:24px;font-weight:800;color:var(--teal)}
+.mcard .arrow{font-size:16px;color:var(--teal);padding-bottom:3px}
+.mcard .foot{font-size:11.5px;font-weight:700;color:var(--green)}
+</style>
+
+<div style="padding:0;">
+
+<div class="header">
+  <div class="header-content">
+    <div class="brand">
+      <div class="logo"><img src="data:image/png;base64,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" alt="Twin Health"></div>
+      <div>
+        <h1>Twin Health Activity Tracker</h1>
+      </div>
+    </div>
+    <div class="hmeta">
+      <div class="badge">MONITORING DASHBOARD</div>
+    </div>
+  </div>
+</div>
+
+<div style="padding:0 24px 40px">
+
+<div class="kpis">
+  <div class="kpi k-teal">
+    <div class="lbl">Active members</div>
+    <div class="val">2,400</div>
+
+  </div>
+  <div class="kpi k-purple">
+    <div class="lbl">Data points / day</div>
+    <div class="val">33,600</div>
+    <div class="delta">14 signals tracked</div>
+  </div>
+  <div class="kpi k-orange">
+    <div class="lbl">Avg sleep score</div>
+    <div class="val">78</div>
+    <div class="delta">↑ +16% (baseline 67)</div>
+  </div>
+  <div class="kpi k-green">
+    <div class="lbl">Avg daily steps</div>
+    <div class="val">8,420</div>
+    <div class="delta">↑ +35% (baseline 6,240)</div>
+  </div>
+</div>
+
+<div class="signals">
+  <div class="sig-lbl">14 signals tracked</div>
+  <div class="sig-groups">
+    <div class="sig-grp">
+      <span class="sig-cat sig-heart">❤️ Heart</span>
+      <span class="sig-items">Resting heart rate</span>
+    </div>
+    <div class="sig-grp">
+      <span class="sig-cat sig-sleep">😴 Sleep</span>
+      <span class="sig-items">Sleep score · Mins asleep · Mins awake · Light sleep · Deep sleep · REM sleep</span>
+    </div>
+    <div class="sig-grp">
+      <span class="sig-cat sig-act">🏃 Activity</span>
+      <span class="sig-items">Activity calories · Marginal calories · BMR calories · Total calories out · Steps · Sedentary min · Stress</span>
+    </div>
+  </div>
+</div>
+
+<div class="section-title">
+  <div class="bar"></div>
+  <h2>❤️ Heart</h2>
+</div>
+
+<div class="grid g4" style="margin-bottom:16px">
+  <div class="mcard">
+    <div class="ico">💓</div>
+    <div class="name">Resting Heart Rate</div>
+    <div class="unit">bpm</div>
+    <div class="row">
+      <div class="stat start"><div class="t">Baseline</div><div class="n">74</div></div>
+      <div class="arrow">→</div>
+      <div class="stat latest"><div class="t">Latest</div><div class="n">68</div></div>
+    </div>
+    <div class="foot">↓ 8% improved</div>
+  </div>
+</div>
+
+<div class="grid g2">
+  <div class="card">
+    <button class="btn-daily" onclick="showDailyData()">Daily</button>
+    <h3>Heart rate trend</h3>
+    <div class="sub">Baseline to latest comparison</div>
+    <div class="chart-box med">
+      <canvas id="heartLine"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Heart rate distribution</h3>
+    <div class="sub">Member distribution by HR range</div>
+    <div class="chart-box med">
+      <canvas id="heartDonut"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="section-title">
+  <div class="bar"></div>
+  <h2>😴 Sleep</h2>
+</div>
+
+<div class="grid g4" style="margin-bottom:16px">
+  <div class="mcard">
+    <div class="ico">🌙</div>
+    <div class="name">Sleep Score</div>
+    <div class="unit">out of 100</div>
+    <div class="row">
+      <div class="stat start"><div class="t">Baseline</div><div class="n">67</div></div>
+      <div class="arrow">▲</div>
+      <div class="stat latest"><div class="n">78</div></div>
+    </div>
+    <div class="foot">↑ +16% improved</div>
+  </div>
+  <div class="mcard">
+    <div class="ico">😴</div>
+    <div class="name">Minutes Asleep</div>
+    <div class="unit">min / night</div>
+    <div class="row">
+      <div class="stat start"><div class="t">Baseline</div><div class="n">362</div></div>
+      <div class="arrow">▲</div>
+      <div class="stat latest"><div class="n">418</div></div>
+    </div>
+    <div class="foot">↑ +15% improved</div>
+  </div>
+  <div class="mcard">
+    <div class="ico">🌊</div>
+    <div class="name">Deep Sleep</div>
+    <div class="unit">min / night</div>
+    <div class="row">
+      <div class="stat start"><div class="t">Baseline</div><div class="n">62</div></div>
+      <div class="arrow">▲</div>
+      <div class="stat latest"><div class="n">84</div></div>
+    </div>
+    <div class="foot">↑ +35% improved</div>
+  </div>
+  <div class="mcard">
+    <div class="ico">🧠</div>
+    <div class="name">REM Sleep</div>
+    <div class="unit">min / night</div>
+    <div class="row">
+      <div class="stat start"><div class="t">Baseline</div><div class="n">71</div></div>
+      <div class="arrow">▲</div>
+      <div class="stat latest"><div class="n">93</div></div>
+    </div>
+    <div class="foot">↑ +31% improved</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Sleep metrics comparison</h3>
+  <div class="sub">All sleep parameters — baseline vs latest</div>
+  <div class="chart-box">
+    <canvas id="sleepBar"></canvas>
+  </div>
+</div>
+
+<div class="section-title">
+  <div class="bar"></div>
+  <h2>🏃 Activity</h2>
+</div>
+
+<div class="grid g4" style="margin-bottom:16px">
+  <div class="mcard">
+    <div class="ico">🔥</div>
+    <div class="name">Activity Calories</div>
+    <div class="unit">kcal / day</div>
+    <div class="row">
+      <div class="stat start"><div class="t">Baseline</div><div class="n">420</div></div>
+      <div class="arrow">▲</div>
+      <div class="stat latest"><div class="n">610</div></div>
+    </div>
+    <div class="foot">↑ +45% improved</div>
+  </div>
+  <div class="mcard">
+    <div class="ico">👟</div>
+    <div class="name">Daily Steps</div>
+    <div class="unit">steps / day</div>
+    <div class="row">
+      <div class="stat start"><div class="t">Baseline</div><div class="n">6,240</div></div>
+      <div class="arrow">▲</div>
+      <div class="stat latest"><div class="n">8,420</div></div>
+    </div>
+    <div class="foot">↑ +35% improved</div>
+  </div>
+  <div class="mcard">
+    <div class="ico">🪑</div>
+    <div class="name">Sedentary Minutes</div>
+    <div class="unit">min / day</div>
+    <div class="row">
+      <div class="stat start"><div class="t">Baseline</div><div class="n">684</div></div>
+      <div class="arrow">▼</div>
+      <div class="stat latest"><div class="n">548</div></div>
+    </div>
+    <div class="foot">↓ 20% improved</div>
+  </div>
+  <div class="mcard">
+    <div class="ico">⚡</div>
+    <div class="name">Stress Index</div>
+    <div class="unit">index value</div>
+    <div class="row">
+      <div class="stat start"><div class="t">Baseline</div><div class="n">62</div></div>
+      <div class="arrow">▼</div>
+      <div class="stat latest"><div class="n">47</div></div>
+    </div>
+    <div class="foot">↓ 24% improved</div>
+  </div>
+</div>
+
+<div class="grid g4" style="margin-bottom:16px">
+  <div class="mcard">
+    <div class="ico">🔢</div>
+    <div class="name">Marginal Calories</div>
+    <div class="unit">kcal / day</div>
+    <div class="row">
+      <div class="stat start"><div class="t">Baseline</div><div class="n">310</div></div>
+      <div class="arrow">▲</div>
+      <div class="stat latest"><div class="n">420</div></div>
+    </div>
+    <div class="foot">↑ +35% improved</div>
+  </div>
+  <div class="mcard">
+    <div class="ico">🔥</div>
+    <div class="name">BMR Calories</div>
+    <div class="unit">kcal / day</div>
+    <div class="row">
+      <div class="stat start"><div class="t">Baseline</div><div class="n">1,480</div></div>
+      <div class="arrow">▲</div>
+      <div class="stat latest"><div class="n">1,520</div></div>
+    </div>
+    <div class="foot">↑ +3% improved</div>
+  </div>
+  <div class="mcard">
+    <div class="ico">📊</div>
+    <div class="name">Total Calories Out</div>
+    <div class="unit">kcal / day</div>
+    <div class="row">
+      <div class="stat start"><div class="t">Baseline</div><div class="n">1,900</div></div>
+      <div class="arrow">▲</div>
+      <div class="stat latest"><div class="n">2,150</div></div>
+    </div>
+    <div class="foot">↑ +13% improved</div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<div id="dailyModal" class="daily-modal" onclick="if(event.target===this) closeDailyData()">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>💓 Daily Heart Rate — Last 30 Days</h3>
+      <button class="modal-close" onclick="closeDailyData()">×</button>
+    </div>
+    <div class="daily-chart-box">
+      <canvas id="dailyChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+<script>
+Chart.register(ChartDataLabels);
+const TEAL='#14a085', TEALD='#0c6b62', GRAY='#b4b2a9', ORANGE='#e8a13c', RED='#e05c4f';
+const chartFont={family:'-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto',size:11,weight:'600'};
+const dailyHRData=[74,73,72,73,71,72,71,70,71,70,69,70,68,69,70,68,69,68,67,68,69,67,68,69,68,67,68,69,67,68];
+let dailyChartInstance=null;
+
+function showDailyData(){
+  document.getElementById('dailyModal').classList.add('show');
+  if(dailyChartInstance) dailyChartInstance.destroy();
+  const today=new Date();
+  const labels=dailyHRData.map((hr,i)=>{const d=new Date(today);d.setDate(d.getDate()-(29-i));return (d.getMonth()+1)+'/'+d.getDate();});
+  dailyChartInstance=new Chart(document.getElementById('dailyChart'),{type:'line',
+    data:{labels:labels,datasets:[{label:'Heart Rate',data:dailyHRData,borderColor:TEAL,backgroundColor:TEAL+'30',fill:true,tension:.3,borderWidth:3,pointRadius:5,pointBackgroundColor:TEAL}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{display:false},tooltip:{callbacks:{label:c=>'Heart Rate: '+c.raw+' bpm'}}},
+      scales:{y:{min:60,max:80,grid:{color:'#e6ecee'},ticks:{color:'#0f2d35',font:chartFont}},x:{grid:{display:false},ticks:{color:'#0f2d35',font:{...chartFont},maxRotation:45}}}}});
+}
+function closeDailyData(){document.getElementById('dailyModal').classList.remove('show');}
+
+new Chart(document.getElementById('heartLine'),{type:'line',data:{labels:['Week 1','Week 4','Week 8','Week 12','Week 16','Week 20'],datasets:[{data:[74,72,71,70,69,68],borderColor:TEAL,backgroundColor:TEAL+'40',fill:true,tension:.3,borderWidth:3,pointRadius:6,pointBackgroundColor:TEAL}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{backgroundColor:'rgba(255,255,255,0.9)',borderRadius:4,color:TEALD,font:{size:11,weight:'bold'},padding:4,formatter:v=>v}},scales:{y:{min:60,max:80,grid:{color:'#e6ecee'},ticks:{color:'#0f2d35',font:chartFont}},x:{grid:{display:false},ticks:{color:'#0f2d35',font:chartFont}}}}});
+
+new Chart(document.getElementById('heartDonut'),{type:'doughnut',data:{labels:['60-70 bpm (1,320)','70-80 bpm (840)','80+ bpm (240)'],datasets:[{data:[1320,840,240],backgroundColor:[TEAL,ORANGE,RED],borderWidth:3,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false},datalabels:{color:'#fff',font:{size:14,weight:'bold'},formatter:(v)=>{const pct=((v/2400)*100).toFixed(0);return v+'\n('+pct+'%)';}}}}});
+
+new Chart(document.getElementById('sleepBar'),{type:'bar',data:{labels:['Sleep score','Mins asleep','Mins awake','Light sleep','Deep sleep','REM sleep'],datasets:[{label:'Baseline',data:[67,362,58,198,62,71],backgroundColor:GRAY,borderRadius:5},{label:'Latest',data:[78,418,41,221,84,93],backgroundColor:TEAL,borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{color:'#fff',font:{size:11,weight:'bold'},formatter:v=>v}},scales:{y:{grid:{color:'#e6ecee'},ticks:{color:'#0f2d35',font:chartFont}},x:{grid:{display:false},ticks:{color:'#0f2d35',font:{...chartFont,weight:'700'}}}}}});
+
+</script>
